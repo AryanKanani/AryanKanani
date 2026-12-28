@@ -37,6 +37,9 @@
 <p align="center"><samp>tools</samp><br>
 <img src="assets/tool-git.svg" alt="Git" height="32">
 <img src="assets/tool-github.svg" alt="GitHub" height="32">
+<img src="assets/tool-docker.svg" alt="Docker" height="32">
+<img src="assets/tool-vscode.svg" alt="VS Code" height="32">
+<img src="assets/tool-linux.svg" alt="Linux" height="32">
 <img src="assets/tool-postman.svg" alt="Postman" height="32">
 <img src="assets/tool-vercel.svg" alt="Vercel" height="32">
 </p>

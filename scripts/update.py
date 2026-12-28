@@ -14,7 +14,7 @@ THEMES = {
     "light": (["#e7e7de", "#b9c49f", "#8fa06b", "#677a3f", "#465723"], "#6b6e62"),
 }
 QUERY = """query($user:String!){user(login:$user){contributionsCollection{
-  contributionCalendar{weeks{contributionDays{date weekday contributionCount}}}
+  contributionCalendar{weeks{contributionDays{date weekday contributionLevel}}}
   commitContributionsByRepository(maxRepositories:50){repository{nameWithOwner isPrivate}
     contributions(first:1,orderBy:{field:OCCURRED_AT,direction:DESC}){nodes{occurredAt}}}}}}"""
 
@@ -32,8 +32,8 @@ def fetch():
     return body["data"]["user"]["contributionsCollection"]
 
 
-def level(count):
-    return 0 if count == 0 else 1 if count < 3 else 2 if count < 6 else 3 if count < 10 else 4
+# GitHub picks the shade, so this graph always matches the one on the profile.
+LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
 
 
 def graph(weeks, colours, label):
@@ -45,7 +45,7 @@ def graph(weeks, colours, label):
             last_label = column
         previous = month
         for day in week["contributionDays"]:
-            step = level(day["contributionCount"])
+            step = LEVELS.index(day["contributionLevel"])
             extra = f' class="on" style="animation-delay:{column * 0.12:.2f}s"' if step else ""
             cells.append(f'<rect x="{column * 32 + 4}" y="{day["weekday"] * 32 + 24}" width="26" height="26" rx="4" fill="{colours[step]}"{extra}/>')
     return (
